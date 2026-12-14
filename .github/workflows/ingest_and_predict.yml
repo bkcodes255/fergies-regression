@@ -42,8 +42,11 @@ jobs:
       # rapidfuzz/beautifulsoup4 aren't touched by this path. scikit-learn/xgboost are needed
       # even though predict_live.py doesn't import them directly - joblib.load needs the model
       # classes' defining modules importable to unpickle the saved artifacts.
+      # scikit-learn and xgboost are pinned to the versions that saved models/*.joblib:
+      # scikit-learn 1.10 cannot unpickle 1.9 trees (failed every run from 2026-12-09).
+      # Bump them only together with a retrain.
       - name: Install dependencies
-        run: pip install requests psycopg2-binary "psycopg[binary]>=3.1" sqlalchemy python-dotenv pandas numpy scikit-learn xgboost joblib
+        run: pip install requests psycopg2-binary "psycopg[binary]>=3.1" sqlalchemy python-dotenv pandas numpy "scikit-learn==1.9.0" "xgboost==3.4.1" joblib
 
       - name: Pull bootstrap/fixtures/live gameweek stats
         env:
